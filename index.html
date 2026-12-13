@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Taipei &amp; Hokkaido 2027 · Family Travel Planner</title>
-  <meta name="description" content="Nordic-Japanese winter editorial travel companion & collaborative planner for Jason, Nikki, and our 3 kids (aged 11, 8, and 6).">
+  <meta name="description" content="Clean Nordic-Japanese winter editorial travel companion & collaborative planner for Jason, Nikki, and our 3 kids (aged 11, 8, and 6) from Hong Kong to Taipei & Hokkaido (Mar 27 – Apr 4, 2027).">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="theme-color" content="#0c0f14">
 
   <!-- Google Fonts & Tailwind CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,9 +58,9 @@
       -webkit-font-smoothing: antialiased;
     }
     .glass-nav {
-      background: rgba(12, 15, 20, 0.82);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(12, 15, 20, 0.85);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -76,7 +76,7 @@
     <div class="max-w-4xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-nordic-cedar">Jason &amp; Nikki · Family of 5</span>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-nordic-cedar">Jason, Nikki &amp; Kids (11, 8, 6)</span>
       </div>
       <div class="flex items-center gap-2">
         <button id="btnShareRevisions" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nordic-elevated border border-nordic-border text-xs font-semibold text-nordic-cedar tap-scale hover:bg-nordic-border">
@@ -85,7 +85,7 @@
         </button>
         <button id="btnCopyHermes" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nordic-cedar text-black text-xs font-bold tap-scale hover:opacity-90">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span>Copy for Hermes</span>
+          <span>Copy Revisions for Hermes</span>
         </button>
       </div>
     </div>
@@ -107,15 +107,15 @@
       <!-- Lodging Budget Tracker -->
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
         <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-        <span>Lodging Target: &lt; HK$1,600 / nt</span>
+        <span>Lodging Budget Target: &lt; HK$1,600 / nt</span>
       </div>
     </div>
 
     <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-white mb-2">
-      Hokkaido &amp; Taipei <span class="italic font-light text-nordic-cedar">Winter Expedition</span>
+      Taipei &amp; Hokkaido <span class="italic font-light text-nordic-cedar">Family Expedition</span>
     </h1>
     <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed mb-6">
-      March 27 – April 4, 2027 · A bespoke family journey for 5 across Taipei’s vibrant food markets, Furano’s powder groomers, 3 thermal volcanic onsen rotations, and Sapporo’s capital sights.
+      March 27 – April 4, 2027 · A bespoke family journey for 5 from Hong Kong to Taipei (22h transit stopover), Furano (5-night chalet base, 3 ski days &amp; Pandaruman), 3-onsen thermal rotation, and Sapporo capital finale.
     </p>
 
     <!-- Quick View Switcher -->
@@ -130,11 +130,11 @@
       </button>
       <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="notes">
         <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
-        <span>Wife's Co-Edit</span>
+        <span>Wife's Co-Edit &amp; Notes</span>
       </button>
       <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="checklist">
         <i data-lucide="check-square" class="w-4 h-4"></i>
-        <span>Budget &amp; List</span>
+        <span>Budget &amp; Checklist</span>
       </button>
     </div>
   </section>
@@ -195,7 +195,6 @@
   </div>
 
   <script>
-    // Embedded Complete Trip Data
     let TRIP_DAYS = [];
     let CURRENT_DAY_INDEX = 0;
     let CURRENT_FILTER = 'all';
@@ -204,7 +203,12 @@
     // Collaborative State: itemId -> { status, note }
     let COLLAB_STATE = JSON.parse(localStorage.getItem('ht2027_collab') || '{}');
 
-    // Countdown Logic
+    // Checklist State
+    let CHECKLIST_STATE = JSON.parse(localStorage.getItem('ht2027_checklist') || '{}');
+
+    // Budget Multipliers / Active Toggles
+    let BUDGET_CURRENCY = 'hkd';
+
     function updateCountdown() {
       const tripDate = new Date('2027-03-27T10:10:00+08:00');
       const now = new Date();
@@ -215,21 +219,18 @@
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      document.getElementById('countdownText').textContent = `${days} Days to Departure (${days * 24 + hours}h)`;
+      document.getElementById('countdownText').textContent = `${days} Days to Mar 27, 2027 (${days * 24 + hours}h)`;
     }
 
-    // Load Data
     async function loadTripData() {
       try {
         const res = await fetch('data.json?v=' + Date.now());
         TRIP_DAYS = await res.json();
       } catch (e) {
-        console.error("Failed to load data.json, using inline fallback", e);
+        console.error("Failed to load data.json", e);
       }
-      
-      // Parse URL Hash if shared
-      parseShareHash();
 
+      parseShareHash();
       updateCountdown();
       setInterval(updateCountdown, 60000);
 
@@ -264,7 +265,7 @@
               : 'bg-nordic-surface border-nordic-border text-slate-400 hover:text-white'
           }" onclick="switchDay(${i})">
             <div class="text-[10px] font-bold uppercase tracking-wider text-nordic-cedar">${d.n} · ${d.date}</div>
-            <div class="text-xs font-bold truncate max-w-[130px]">${d.place.split('→')[0].trim()}</div>
+            <div class="text-xs font-bold truncate max-w-[140px]">${d.place.split('→')[0].trim()}</div>
           </button>
         `;
       }).join('');
@@ -419,13 +420,13 @@
               </div>
             ` : ''}
 
-            <!-- Tabelog & Dishes -->
+            <!-- Tabelog & Must-Order Dishes -->
             ${it.tabelog ? `
               <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-amber-500/30 text-amber-300 font-bold">
+                <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-amber-500/30 text-amber-300 font-bold font-mono">
                   ★ ${it.tabelog}
                 </span>
-                ${it.dishes ? `<span class="text-slate-400"><b class="text-slate-300">Must-Order:</b> ${it.dishes}</span>` : ''}
+                ${it.dishes ? `<span class="text-slate-400"><b class="text-slate-300 font-semibold">Must-Order:</b> ${it.dishes}</span>` : ''}
               </div>
             ` : ''}
 
@@ -450,27 +451,27 @@
                    rel="noopener" 
                    class="inline-flex items-center gap-1 text-nordic-cedar hover:underline font-bold">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                  <span>Maps</span>
+                  <span>📍 Google Maps</span>
                 </a>
               </div>
             </div>
 
             <!-- Interactive Voting & Status Selector -->
             <div class="pt-3 border-t border-nordic-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-              <div class="flex items-center gap-1.5">
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'confirmed' ? 'bg-emerald-900 border-emerald-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+              <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'confirmed' ? 'bg-emerald-900 border-emerald-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'confirmed')">
                   ✅ Confirmed
                 </button>
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'wife' ? 'bg-rose-900 border-rose-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'wife' ? 'bg-rose-900 border-rose-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'wife')">
                   💖 Wife's Pick
                 </button>
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'discuss' ? 'bg-amber-900 border-amber-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'discuss' ? 'bg-amber-900 border-amber-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'discuss')">
                   🤔 Discuss
                 </button>
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'skip' ? 'bg-red-900 border-red-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'skip' ? 'bg-red-900 border-red-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'skip')">
                   ❌ Skip
                 </button>
@@ -483,7 +484,7 @@
                 <input type="text" 
                        id="note-input-${it.id}" 
                        value="${st.note || ''}" 
-                       placeholder="Add note or revision for Nikki / Jason..." 
+                       placeholder="Add inline note or revision for Nikki / Jason..." 
                        class="w-full px-3 py-2 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-nordic-cedar"
                        onblur="saveItemNote('${it.id}', this.value)"
                        onkeydown="if(event.key==='Enter'){ this.blur(); }">
@@ -518,7 +519,7 @@
 
     function showFlashSaved() {
       const el = document.getElementById('saveStatusText');
-      el.textContent = 'Saved!';
+      el.textContent = 'Saved to device!';
       el.classList.add('text-emerald-400');
       setTimeout(() => {
         el.textContent = 'Auto-saved to device';
@@ -536,70 +537,71 @@
       document.getElementById('wifePickCountText').textContent = `${wife} Wife's Picks`;
     }
 
-    // View Switchers: Lodging, Notes, Checklist
+    // View: Lodging & Parking
     function renderLodgingView(mount) {
       mount.innerHTML = `
         <div class="space-y-6">
           <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-xl font-serif font-bold text-white">Lodging &amp; Minivan Parking Rules</h2>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-bold font-mono">&lt; HK$1,600 Target</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-bold font-mono">&lt; HK$1,600 / nt Target</span>
             </div>
-            <p class="text-xs text-slate-400">Strict parking guidelines for our 7-seater Toyota Noah 90 (Height 1,895mm – 1,925mm E-Four with roof rails).</p>
+            <p class="text-xs text-slate-400">Explicit parking guidelines for our 7-seater Toyota Noah/Voxy or Nissan Serena (Height >1.85m; strictly prohibited from entering 1.55m mechanical parking towers).</p>
           </div>
 
           <!-- Taipei Lodging -->
           <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Taipei 22h Layover · Mar 27</span>
+              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Taipei 22h Stopover · Mar 27 (1 Night)</span>
               <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,250 – HK$1,550</span>
             </div>
-            <h3 class="text-lg font-bold text-white">Cosmos Hotel Taipei (M3) or Caesar Park Taipei (M6)</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Direct underground lift access from Airport MRT A1 concourse without stepping outside into rain or lifting heavy bags down stairs.</p>
-            <div class="p-2.5 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-slate-400 flex items-center gap-2">
-              <i data-lucide="info" class="w-4 h-4 text-nordic-cedar shrink-0"></i>
-              <span>Zero subway transfers needed with 5 people and 5 suitcases.</span>
+            <h3 class="text-lg font-bold text-white">Cosmos Hotel Taipei (Exit M3) or Caesar Park Taipei (Exit M6)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Family Quad Room or Station Suite / 2 connecting rooms right above Taipei Main Station. Direct elevator access from Airport MRT A1 station concourse without outdoor stairs.</p>
+            <div class="p-3 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-slate-300 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>Zero subway transfers needed with 5 family members and 5 suitcases. Under HK$1,600 budget target.</span>
             </div>
           </div>
 
           <!-- Furano Base -->
           <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Furano 5-Night Base · Mar 28 – Apr 2</span>
+              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Furano 5-Night Base · Mar 28 – Apr 2 (5 Nights)</span>
               <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,450 / nt</span>
             </div>
-            <h3 class="text-lg font-bold text-white">Fresh Powder Apartments or Chalet Fuyuri</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">2-Bedroom serviced chalet with in-room washer/dryer, full kitchen, drying room, and wide ground-level private parking right outside.</p>
-            <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2">
+            <h3 class="text-lg font-bold text-white">Fresh Powder Apartments &amp; Chalet OR Chalet Fuyuri</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">2BR/3BR luxury condo with full kitchen, in-unit washer/dryer, drying room, or Chalet Fuyuri (87 sqm 2BR condo). Dedicated free flat open-air parking directly in front.</p>
+            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2">
               <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>Free open-air parking lot. Zero clearance limits for 7-seater minivans.</span>
+              <span>Free flat on-site parking. Unrestricted height clearance for 7-seater minivan. Unpack once for 5 days!</span>
             </div>
           </div>
 
           <!-- Sapporo Finale -->
           <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Sapporo Central · Apr 2 – Apr 4</span>
-              <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,350 / nt</span>
+              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Sapporo Central · Apr 2 – Apr 4 (2 Nights)</span>
+              <span class="text-xs font-bold text-emerald-400 font-mono">&lt; HK$1,600 / nt Target</span>
             </div>
-            <h3 class="text-lg font-bold text-white">Minn Sapporo Odori Station Suite</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Spacious 52㎡ family apartment with kitchenette and drum washer/dryer. Minivan dropped in central Sapporo on Apr 2 before 19:00 to save city parking fees!</p>
-            <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
+            <h3 class="text-lg font-bold text-white">UCHI Living Stay Nakajima Park OR Sapporo Park Hotel / Premier Hotel</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">UCHI Living Stay Nakajima Park (2BR/3BR suite with free garage parking—verify 7-seater height) OR Sapporo Park Hotel / Premier Hotel Nakajima Park (2 connecting rooms + open-air flat surface parking lot).</p>
+            <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
               <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0"></i>
-              <span>WARNING: Most Sapporo downtown garages are 1.55m mechanical towers! Minivan return on Apr 2 bypasses this completely.</span>
+              <span>MINIVAN NOTICE: Mechanical parking towers in central Sapporo are strictly 1.55m max. Sapporo Park Hotel open-air flat surface lot accommodates our minivan with zero clearance issues.</span>
             </div>
           </div>
         </div>
       `;
     }
 
+    // View: Wife's Co-Edit & Notes
     function renderWifeNotesView(mount) {
       let notesCount = 0;
       let html = `
         <div class="space-y-4">
           <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
             <h2 class="text-xl font-serif font-bold text-white mb-1">Wife's Co-Edit &amp; Revision Dashboard</h2>
-            <p class="text-xs text-slate-400">All inline notes and status votes collected across the itinerary. Tap "Share Updated Link" to send revisions to Jason or Hermes.</p>
+            <p class="text-xs text-slate-400">All status votes and inline notes from Nikki &amp; Jason. Tap "Share Updated Link" or "Copy Revisions for Hermes" at top to export diffs.</p>
           </div>
       `;
 
@@ -613,14 +615,14 @@
                 <div>
                   <div class="text-[10px] font-bold uppercase text-nordic-cedar">${d.n} · ${it.time}</div>
                   <div class="text-sm font-bold text-white">${it.name}</div>
-                  ${st.note ? `<div class="text-xs text-rose-300 mt-1"><b>Note:</b> ${st.note}</div>` : ''}
+                  ${st.note ? `<div class="text-xs text-rose-300 mt-1"><b>Nikki's Note:</b> "${st.note}"</div>` : ''}
                 </div>
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-nordic-surface border border-nordic-border text-slate-200">
                     Status: <b class="text-nordic-cedar uppercase">${st.status}</b>
                   </span>
                   <button class="px-2.5 py-1 rounded-lg text-xs bg-nordic-border text-white tap-scale" onclick="switchDay(${TRIP_DAYS.indexOf(d)})">
-                    View
+                    View Card
                   </button>
                 </div>
               </div>
@@ -632,7 +634,7 @@
       if (notesCount === 0) {
         html += `
           <div class="text-center py-12 bg-nordic-surface/40 rounded-2xl border border-dashed border-nordic-border">
-            <p class="text-sm text-slate-400">No votes or notes added yet! Tap on any card in the timeline to vote or write comments.</p>
+            <p class="text-sm text-slate-400">No revision votes or notes added yet! Tap on any card in the timeline to vote or write comments.</p>
           </div>
         `;
       }
@@ -641,90 +643,119 @@
       mount.innerHTML = html;
     }
 
+    // View: Budget & Checklist
     function renderChecklistView(mount) {
+      const JPY_RATE = 19.5; // 1 HKD = 19.5 JPY
+
+      const items = [
+        { name: 'Taipei Lodging (1 Night, Cosmos / Caesar Park)', hkd: 1450, jpy: 28275, note: 'Target < HK$1,600/nt' },
+        { name: 'Furano 2BR/3BR Serviced Chalet (5 Nights)', hkd: 7250, jpy: 141375, note: 'Fresh Powder or Chalet Fuyuri' },
+        { name: 'Sapporo Central Lodging (2 Nights)', hkd: 2700, jpy: 52650, note: 'UCHI Living Stay or Sapporo Park Hotel' },
+        { name: '7-Day 7-Seater Minivan Rental (4WD + Snow Tires)', hkd: 4680, jpy: 91000, note: 'Chitose off-site depot return' },
+        { name: 'ETC Expressway Tolls & Fuel (Full Week)', hkd: 1640, jpy: 32000, note: 'Doto & Doo Expressways' },
+        { name: 'Furano Kids Lift Passes (Ages 11, 8, 6)', hkd: 0, jpy: 0, note: '100% FREE for all 3 kids!' },
+        { name: 'Adult Lift Passes (3 Days, SPGR Member Rate)', hkd: 1845, jpy: 36000, note: '¥6,000/day vs ¥9,000 walk-up' },
+        { name: 'Pandaruman Kids Ski Camp (2 Days, 6yo)', hkd: 1435, jpy: 28000, note: 'March 30 & 31 final cutoff' },
+        { name: '3-Onsen Rotation Entries (Family of 5)', hkd: 1100, jpy: 21500, note: 'Shisai-no-Yu, Shirogane, La Terre' },
+        { name: 'Family Dining & Street Food (8 Days)', hkd: 6500, jpy: 126750, note: 'Wagyu, Kumagera, Shabu-shabu, Night Markets' }
+      ];
+
+      const totalHKD = items.reduce((acc, it) => acc + it.hkd, 0);
+      const totalJPY = items.reduce((acc, it) => acc + it.jpy, 0);
+
+      const checklistTasks = [
+        { id: 'c1', label: 'Physical 1949 Geneva Convention IDP (HK Transport Dept) + HK License + Passport for Jason.' },
+        { id: 'c2', label: 'Online Taiwan Entry Permit (入臺許可證) filed online for March 27 TPE layover.' },
+        { id: 'c3', label: 'Visit Japan Web QR codes registered for all 5 family members.' },
+        { id: 'c4', label: 'Free Seibu Prince Global Rewards (SPGR) registration (for ¥6,000 adult spring passes).' },
+        { id: 'c5', label: 'Pandaruman Kids School booking confirmed for March 30 & 31 (before Mar 31 seasonal cutoff).' },
+        { id: 'c6', label: 'Table reservations secured for Kumagera (Furano) and Yakiniku Tokuju (Sapporo).' }
+      ];
+
       mount.innerHTML = `
         <div class="space-y-6">
-          <!-- Budget Breakdown -->
+          
+          <!-- Live Cost Estimator -->
           <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
-            <h2 class="text-xl font-serif font-bold text-white mb-2">Estimated Family Budget (5 Pax)</h2>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-xl font-serif font-bold text-white">Live Cost Estimator (8 Nights)</h2>
+                <p class="text-xs text-slate-400">Pre-loaded with verified rates for our family of 5.</p>
+              </div>
+              <div class="flex items-center bg-nordic-card border border-nordic-border rounded-full p-1 text-xs font-bold">
+                <button class="px-2.5 py-1 rounded-full ${BUDGET_CURRENCY === 'hkd' ? 'bg-nordic-cedar text-black' : 'text-slate-400'}" onclick="toggleCurrency('hkd')">HKD</button>
+                <button class="px-2.5 py-1 rounded-full ${BUDGET_CURRENCY === 'jpy' ? 'bg-nordic-cedar text-black' : 'text-slate-400'}" onclick="toggleCurrency('jpy')">JPY</button>
+              </div>
+            </div>
+
             <div class="divide-y divide-nordic-border text-xs">
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">EVA Air Return Flights (5 Pax)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$9,750 (~¥190,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">Taipei Cosmos / Caesar Park (1 Nt)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$1,450 (~¥28,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">Furano 2BR Serviced Chalet (5 Nts)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$7,250 (~¥140,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">Sapporo Central Odori Suite (2 Nts)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$2,700 (~¥52,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">7-Seater 4WD Minivan Rental (5 Days)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$3,325 (~¥65,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">Pandaruman Kids Ski Camp (2 Days)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$1,430 (~¥28,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-slate-300">Adult Lift Tickets (SPGR Club Rate)</span>
-                <span class="font-mono text-nordic-cedar font-bold">HK$1,850 (~¥36,000)</span>
-              </div>
-              <div class="py-2.5 flex justify-between">
-                <span class="text-emerald-400 font-bold">Kids Lift Tickets (Ages 11, 8, 6)</span>
-                <span class="font-mono text-emerald-400 font-bold">100% FREE</span>
-              </div>
-              <div class="py-3 flex justify-between text-sm font-bold text-white border-t border-nordic-border">
-                <span>Total Fixed Core Budget</span>
-                <span class="font-mono text-nordic-cedar">~HK$27,755</span>
+              ${items.map(it => `
+                <div class="py-2.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-medium text-slate-200">${it.name}</div>
+                    <div class="text-[11px] text-slate-500">${it.note}</div>
+                  </div>
+                  <div class="font-mono font-bold ${it.hkd === 0 ? 'text-emerald-400' : 'text-nordic-cedar'}">
+                    ${BUDGET_CURRENCY === 'hkd' ? (it.hkd === 0 ? 'FREE' : 'HK$' + it.hkd.toLocaleString()) : (it.jpy === 0 ? 'FREE' : '¥' + it.jpy.toLocaleString())}
+                  </div>
+                </div>
+              `).join('')}
+
+              <div class="pt-3 pb-1 flex items-center justify-between text-sm font-bold text-white">
+                <span>Total Ground Trip Investment</span>
+                <span class="font-mono text-nordic-cedar text-base">
+                  ${BUDGET_CURRENCY === 'hkd' ? 'HK$' + totalHKD.toLocaleString() : '¥' + totalJPY.toLocaleString()}
+                </span>
               </div>
             </div>
           </div>
 
-          <!-- Pre-Trip Checklist -->
+          <!-- Interactive Action Checklist -->
           <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
-            <h3 class="text-lg font-bold text-white">Critical Pre-Trip Checklist</h3>
-            <div class="space-y-2 text-xs">
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" checked class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
-                <span class="text-slate-300"><b class="text-white">Taiwan Entry Permit (入臺許可證):</b> File online for free multiple-entry permit for HK passport holders.</span>
-              </label>
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" checked class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
-                <span class="text-slate-300"><b class="text-white">Jason’s IDP (International Driving Permit):</b> Issued at HK Transport Dept; required at Toyota/Nissan depot.</span>
-              </label>
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
-                <span class="text-slate-300"><b class="text-white">Pandaruman Reservation (Mar 30–31):</b> Book 6yo into English/Chinese session before seasonal close.</span>
-              </label>
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
-                <span class="text-slate-300"><b class="text-white">SPGR Seibu Membership:</b> Sign up online free for Prince Hotel lift pass spring discount (¥6,000 vs ¥9,000).</span>
-              </label>
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
-                <span class="text-slate-300"><b class="text-white">Visit Japan Web:</b> Register QR codes for all 5 pax for streamlined Chitose immigration &amp; tax-free shopping.</span>
-              </label>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">Interactive Action Checklist</h3>
+              <span class="text-xs text-slate-400 font-mono">Saved to device</span>
+            </div>
+            
+            <div class="space-y-2.5 text-xs">
+              ${checklistTasks.map(t => {
+                const isChecked = CHECKLIST_STATE[t.id] || false;
+                return `
+                  <label class="flex items-start gap-3 p-2.5 rounded-xl bg-nordic-surface border border-nordic-border cursor-pointer hover:border-slate-600 transition-all">
+                    <input type="checkbox" 
+                           class="rounded border-slate-700 bg-nordic-card text-nordic-cedar focus:ring-0 mt-0.5 w-4 h-4"
+                           ${isChecked ? 'checked' : ''}
+                           onchange="toggleChecklist('${t.id}', this.checked)">
+                    <span class="text-slate-300 leading-relaxed ${isChecked ? 'line-through text-slate-500' : ''}">${t.label}</span>
+                  </label>
+                `;
+              }).join('')}
             </div>
           </div>
+
         </div>
       `;
     }
 
-    // Share & Copy Handlers
+    function toggleCurrency(cur) {
+      BUDGET_CURRENCY = cur;
+      renderContent();
+    }
+
+    function toggleChecklist(id, val) {
+      CHECKLIST_STATE[id] = val;
+      localStorage.setItem('ht2027_checklist', JSON.stringify(CHECKLIST_STATE));
+      renderContent();
+    }
+
+    // Share & Copy Event Listeners
     document.getElementById('btnShareRevisions').onclick = () => {
       const serialized = btoa(JSON.stringify(COLLAB_STATE));
       const url = window.location.origin + window.location.pathname + '#plan=' + encodeURIComponent(serialized);
       navigator.clipboard.writeText(url).then(() => {
-        alert("✨ Updated link copied to clipboard! Send this to Nikki or open on her phone to see all your revisions.");
+        alert("✨ Updated link copied to clipboard! Send this URL to Nikki or open on her phone to load all revisions.");
       }).catch(() => {
-        prompt("Copy this link:", url);
+        prompt("Copy this URL:", url);
       });
     };
 
@@ -744,7 +775,7 @@
       if (count === 0) text += "No explicit status votes or notes logged yet.";
 
       navigator.clipboard.writeText(text).then(() => {
-        alert("Copied revisions diff! You can now paste this directly into chat for Hermes to process.");
+        alert("Copied revisions diff! You can paste this directly into chat for Hermes to process.");
       }).catch(() => {
         prompt("Copy revisions summary:", text);
       });
