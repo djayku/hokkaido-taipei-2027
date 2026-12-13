@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taipei &amp; Hokkaido 2027 · Family Travel Planner</title>
+  <meta name="description" content="Nordic-Japanese winter editorial travel companion & collaborative planner for Jason, Nikki, and our 3 kids (aged 11, 8, and 6).">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d1117">
+
+  <!-- Google Fonts & Tailwind CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            nordic: {
+              bg: '#0c0f14',
+              surface: '#141821',
+              card: '#1a202c',
+              elevated: '#222a3a',
+              border: '#2a3447',
+              cedar: '#c29b68',
+              slate: '#8492a6',
+              indigo: '#4f72b2',
+              terracotta: '#d96b43',
+              emerald: '#3cb371'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+    }
+    body {
+      background-color: #0c0f14;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      background: rgba(12, 15, 20, 0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tap-scale { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tap-scale:active { transform: scale(0.97); }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-nav pt-[var(--safe-top)] px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-nordic-cedar">Jason &amp; Nikki · Family of 5</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnShareRevisions" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nordic-elevated border border-nordic-border text-xs font-semibold text-nordic-cedar tap-scale hover:bg-nordic-border">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Share Updated Link</span>
+        </button>
+        <button id="btnCopyHermes" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nordic-cedar text-black text-xs font-bold tap-scale hover:opacity-90">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copy for Hermes</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Header & Trip Overview -->
+  <section class="max-w-4xl mx-auto px-4 pt-6 pb-4">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <!-- Countdown Badge -->
+      <div id="countdownBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-bold font-mono">
+        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        <span id="countdownText">Calculating...</span>
+      </div>
+      <!-- Flights Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nordic-surface border border-nordic-border text-xs font-semibold text-slate-300">
+        <i data-lucide="plane" class="w-3.5 h-3.5 text-nordic-cedar"></i>
+        <span>EVA Air BR892 / BR116 / BR115</span>
+      </div>
+      <!-- Lodging Budget Tracker -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+        <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+        <span>Lodging Target: &lt; HK$1,600 / nt</span>
+      </div>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-white mb-2">
+      Hokkaido &amp; Taipei <span class="italic font-light text-nordic-cedar">Winter Expedition</span>
+    </h1>
+    <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed mb-6">
+      March 27 – April 4, 2027 · A bespoke family journey for 5 across Taipei’s vibrant food markets, Furano’s powder groomers, 3 thermal volcanic onsen rotations, and Sapporo’s capital sights.
+    </p>
+
+    <!-- Quick View Switcher -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-nordic-border pb-4">
+      <button class="view-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-cedar text-nordic-cedar text-xs font-bold tap-scale" data-view="timeline">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        <span>Timeline View</span>
+      </button>
+      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="lodging">
+        <i data-lucide="hotel" class="w-4 h-4"></i>
+        <span>Lodging &amp; Parking</span>
+      </button>
+      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="notes">
+        <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+        <span>Wife's Co-Edit</span>
+      </button>
+      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="checklist">
+        <i data-lucide="check-square" class="w-4 h-4"></i>
+        <span>Budget &amp; List</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Horizontal Days Bar (Timeline Mode) -->
+  <section id="daysCarouselSec" class="border-y border-nordic-border bg-nordic-surface/40 py-3 mb-4">
+    <div class="max-w-4xl mx-auto px-4 overflow-x-auto hide-scrollbar flex items-center gap-2.5" id="dayTabsMount">
+      <!-- Injected via JS -->
+    </div>
+  </section>
+
+  <!-- Role & Interest Filter Bar -->
+  <section class="max-w-4xl mx-auto px-4 mb-6">
+    <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1" id="filterPillMount">
+      <button class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white text-black tap-scale" data-filter="all">
+        All Items
+      </button>
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-nordic-indigo hover:text-white" data-filter="ski">
+        🎿 Kids Ski &amp; Pandaruman
+      </button>
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-rose-400 hover:text-white" data-filter="wife">
+        🛍️ Wife's Non-Ski &amp; Shopping
+      </button>
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-emerald-400 hover:text-white" data-filter="onsen">
+        ♨️ 3-Onsen Rotation
+      </button>
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-nordic-terracotta hover:text-white" data-filter="food">
+        🍜 Tabelog Food
+      </button>
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-nordic-cedar hover:text-white" data-filter="lodging">
+        🏨 Lodging &amp; Parking
+      </button>
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-blue-400 hover:text-white" data-filter="mrt">
+        🚆 MRT &amp; Transit
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Dynamic Mount -->
+  <main class="max-w-4xl mx-auto px-4" id="mainMount">
+    <!-- Day Header and Cards Injected via JS -->
+  </main>
+
+  <!-- Bottom Quick Status Bar -->
+  <div class="fixed bottom-0 left-0 right-0 glass-nav py-3 px-4 pb-[calc(var(--safe-bottom)+10px)] z-40 border-t border-nordic-border">
+    <div class="max-w-4xl mx-auto flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2 text-slate-400">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="confirmedCountText">0 Confirmed</span>
+        <span class="text-slate-600">·</span>
+        <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+        <span id="wifePickCountText">0 Wife's Picks</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-nordic-cedar font-medium">
+        <span id="saveStatusText">Auto-saved to device</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded Complete Trip Data
+    let TRIP_DAYS = [];
+    let CURRENT_DAY_INDEX = 0;
+    let CURRENT_FILTER = 'all';
+    let CURRENT_VIEW = 'timeline';
+
+    // Collaborative State: itemId -> { status, note }
+    let COLLAB_STATE = JSON.parse(localStorage.getItem('ht2027_collab') || '{}');
+
+    // Countdown Logic
+    function updateCountdown() {
+      const tripDate = new Date('2027-03-27T10:10:00+08:00');
+      const now = new Date();
+      const diff = tripDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdownText').textContent = 'Trip in progress!';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('countdownText').textContent = `${days} Days to Departure (${days * 24 + hours}h)`;
+    }
+
+    // Load Data
+    async function loadTripData() {
+      try {
+        const res = await fetch('data.json?v=' + Date.now());
+        TRIP_DAYS = await res.json();
+      } catch (e) {
+        console.error("Failed to load data.json, using inline fallback", e);
+      }
+      
+      // Parse URL Hash if shared
+      parseShareHash();
+
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+
+      renderDayTabs();
+      renderContent();
+      updateStatusCounter();
+      lucide.createIcons();
+    }
+
+    function parseShareHash() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#plan=')) {
+        try {
+          const raw = decodeURIComponent(hash.substring(6));
+          const decoded = JSON.parse(atob(raw));
+          COLLAB_STATE = { ...COLLAB_STATE, ...decoded };
+          localStorage.setItem('ht2027_collab', JSON.stringify(COLLAB_STATE));
+        } catch (err) {
+          console.warn("Could not parse share hash", err);
+        }
+      }
+    }
+
+    function renderDayTabs() {
+      const mount = document.getElementById('dayTabsMount');
+      mount.innerHTML = TRIP_DAYS.map((d, i) => {
+        const isActive = i === CURRENT_DAY_INDEX;
+        return `
+          <button class="day-tab px-4 py-2 rounded-xl text-left border tap-scale whitespace-nowrap transition-all ${
+            isActive 
+              ? 'bg-nordic-elevated border-nordic-cedar text-white ring-1 ring-nordic-cedar/50' 
+              : 'bg-nordic-surface border-nordic-border text-slate-400 hover:text-white'
+          }" onclick="switchDay(${i})">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-nordic-cedar">${d.n} · ${d.date}</div>
+            <div class="text-xs font-bold truncate max-w-[130px]">${d.place.split('→')[0].trim()}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchDay(index) {
+      CURRENT_DAY_INDEX = index;
+      renderDayTabs();
+      renderContent();
+      lucide.createIcons();
+      window.scrollTo({ top: 320, behavior: 'smooth' });
+    }
+
+    function renderContent() {
+      const mount = document.getElementById('mainMount');
+
+      if (CURRENT_VIEW === 'timeline') {
+        renderTimelineView(mount);
+      } else if (CURRENT_VIEW === 'lodging') {
+        renderLodgingView(mount);
+      } else if (CURRENT_VIEW === 'notes') {
+        renderWifeNotesView(mount);
+      } else if (CURRENT_VIEW === 'checklist') {
+        renderChecklistView(mount);
+      }
+      lucide.createIcons();
+    }
+
+    function renderTimelineView(mount) {
+      const day = TRIP_DAYS[CURRENT_DAY_INDEX];
+      if (!day) return;
+
+      let items = day.items || [];
+      if (CURRENT_FILTER !== 'all') {
+        items = items.filter(it => it.cat === CURRENT_FILTER);
+      }
+
+      let html = `
+        <!-- Day Banner -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-nordic-surface to-nordic-card border border-nordic-border mb-6 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-nordic-cedar via-nordic-indigo to-nordic-emerald"></div>
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-nordic-cedar mb-1">
+            <span>${day.n}</span>
+            <span>·</span>
+            <span>${day.date}</span>
+            <span>·</span>
+            <span>${day.place}</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2">${day.title}</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${day.note}</p>
+        </div>
+
+        <!-- Cards List -->
+        <div class="space-y-6">
+      `;
+
+      if (items.length === 0) {
+        html += `
+          <div class="text-center py-12 bg-nordic-surface/40 rounded-2xl border border-dashed border-nordic-border">
+            <p class="text-sm text-slate-400">No events matching "${CURRENT_FILTER}" on this day.</p>
+          </div>
+        `;
+      } else {
+        html += items.map(it => renderCard(it)).join('');
+      }
+
+      html += `</div>`;
+      mount.innerHTML = html;
+    }
+
+    function renderCard(it) {
+      const st = COLLAB_STATE[it.id] || { status: 'none', note: '' };
+
+      const statusBadges = {
+        'confirmed': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">✅ Confirmed</span>',
+        'wife': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950/80 border border-rose-500/40 text-rose-300">💖 Wife\'s Pick</span>',
+        'discuss': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950/80 border border-amber-500/40 text-amber-300">🤔 Discuss</span>',
+        'skip': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-950/80 border border-red-500/40 text-red-300 line-through">❌ Skip</span>',
+        'none': ''
+      };
+
+      const categoryBadges = {
+        'ski': 'bg-blue-950/60 border-blue-500/30 text-blue-300',
+        'wife': 'bg-rose-950/60 border-rose-500/30 text-rose-300',
+        'onsen': 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300',
+        'food': 'bg-amber-950/60 border-amber-500/30 text-amber-300',
+        'lodging': 'bg-purple-950/60 border-purple-500/30 text-purple-300',
+        'mrt': 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300'
+      };
+
+      return `
+        <article class="bg-nordic-card border border-nordic-border rounded-2xl overflow-hidden shadow-xl hover:border-slate-600 transition-all" id="card-${it.id}">
+          
+          <!-- Image Banner with Smart Fallback -->
+          <div class="relative h-48 sm:h-56 w-full bg-nordic-elevated overflow-hidden">
+            <img src="${it.photo}" 
+                 alt="${it.name}" 
+                 loading="lazy" 
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                 onerror="this.onerror=null; this.src='${it.fallback}';">
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-nordic-card via-transparent to-black/40"></div>
+            
+            <!-- Time Badge -->
+            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-nordic-cedar"></i>
+              <span>${it.time}</span>
+            </div>
+
+            <!-- Category & Status Badge -->
+            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+              ${statusBadges[st.status] || ''}
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border backdrop-blur-md ${categoryBadges[it.cat] || 'bg-slate-900/80 border-slate-700 text-slate-300'}">
+                ${it.cat}
+              </span>
+            </div>
+
+            <!-- Transit Connector Strip -->
+            ${it.transit ? `
+              <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 text-xs font-medium text-nordic-cedar flex items-center gap-2">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">${it.transit}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 sm:p-5 space-y-3.5">
+            <div>
+              <h3 class="text-lg font-bold text-white leading-snug">${it.name}</h3>
+              ${it.jp ? `<div class="text-xs text-slate-400 font-medium mt-0.5">${it.jp}</div>` : ''}
+            </div>
+
+            <!-- Closure / Alert Warning -->
+            ${it.alert ? `
+              <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs flex items-start gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <div class="leading-relaxed font-medium">${it.alert}</div>
+              </div>
+            ` : ''}
+
+            <!-- Why Must-Do -->
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <b class="text-nordic-cedar font-semibold">Why It's a Must-Do:</b> ${it.why}
+            </p>
+
+            <!-- Nikki's Special Track -->
+            ${it.wife_tip ? `
+              <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/25 text-rose-200 text-xs leading-relaxed flex items-start gap-2">
+                <i data-lucide="heart" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+                <div><b class="text-rose-300 font-bold">Wife &amp; Kids Tip:</b> ${it.wife_tip}</div>
+              </div>
+            ` : ''}
+
+            <!-- Tabelog & Dishes -->
+            ${it.tabelog ? `
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-amber-500/30 text-amber-300 font-bold">
+                  ★ ${it.tabelog}
+                </span>
+                ${it.dishes ? `<span class="text-slate-400"><b class="text-slate-300">Must-Order:</b> ${it.dishes}</span>` : ''}
+              </div>
+            ` : ''}
+
+            <!-- Parking / Station Exit Pill -->
+            ${it.parking ? `
+              <div class="p-2 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-slate-300 flex items-center gap-2">
+                <i data-lucide="car" class="w-4 h-4 text-nordic-emerald shrink-0"></i>
+                <span class="truncate font-mono text-[11px]">${it.parking}</span>
+              </div>
+            ` : ''}
+
+            <!-- Hours & Cost Meta Row -->
+            <div class="pt-2 border-t border-nordic-border/70 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i>
+                <span>${it.hours || 'Regular Hours'}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                ${it.tier ? `<span class="font-mono text-nordic-cedar font-semibold">${it.tier}</span>` : ''}
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.maps || it.name)}" 
+                   target="_blank" 
+                   rel="noopener" 
+                   class="inline-flex items-center gap-1 text-nordic-cedar hover:underline font-bold">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                  <span>Maps</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Voting & Status Selector -->
+            <div class="pt-3 border-t border-nordic-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+              <div class="flex items-center gap-1.5">
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'confirmed' ? 'bg-emerald-900 border-emerald-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                        onclick="setItemStatus('${it.id}', 'confirmed')">
+                  ✅ Confirmed
+                </button>
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'wife' ? 'bg-rose-900 border-rose-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                        onclick="setItemStatus('${it.id}', 'wife')">
+                  💖 Wife's Pick
+                </button>
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'discuss' ? 'bg-amber-900 border-amber-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                        onclick="setItemStatus('${it.id}', 'discuss')">
+                  🤔 Discuss
+                </button>
+                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border ${st.status === 'skip' ? 'bg-red-900 border-red-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                        onclick="setItemStatus('${it.id}', 'skip')">
+                  ❌ Skip
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Wife's Revision Note Input -->
+            <div class="pt-1">
+              <div class="relative">
+                <input type="text" 
+                       id="note-input-${it.id}" 
+                       value="${st.note || ''}" 
+                       placeholder="Add note or revision for Nikki / Jason..." 
+                       class="w-full px-3 py-2 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-nordic-cedar"
+                       onblur="saveItemNote('${it.id}', this.value)"
+                       onkeydown="if(event.key==='Enter'){ this.blur(); }">
+              </div>
+            </div>
+
+          </div>
+        </article>
+      `;
+    }
+
+    function setItemStatus(id, status) {
+      if (!COLLAB_STATE[id]) COLLAB_STATE[id] = { status: 'none', note: '' };
+      COLLAB_STATE[id].status = COLLAB_STATE[id].status === status ? 'none' : status;
+      persistState();
+      renderContent();
+      updateStatusCounter();
+    }
+
+    function saveItemNote(id, note) {
+      if (!COLLAB_STATE[id]) COLLAB_STATE[id] = { status: 'none', note: '' };
+      if (COLLAB_STATE[id].note !== note) {
+        COLLAB_STATE[id].note = note;
+        persistState();
+        showFlashSaved();
+      }
+    }
+
+    function persistState() {
+      localStorage.setItem('ht2027_collab', JSON.stringify(COLLAB_STATE));
+    }
+
+    function showFlashSaved() {
+      const el = document.getElementById('saveStatusText');
+      el.textContent = 'Saved!';
+      el.classList.add('text-emerald-400');
+      setTimeout(() => {
+        el.textContent = 'Auto-saved to device';
+        el.classList.remove('text-emerald-400');
+      }, 1500);
+    }
+
+    function updateStatusCounter() {
+      let conf = 0, wife = 0;
+      for (let k in COLLAB_STATE) {
+        if (COLLAB_STATE[k].status === 'confirmed') conf++;
+        if (COLLAB_STATE[k].status === 'wife') wife++;
+      }
+      document.getElementById('confirmedCountText').textContent = `${conf} Confirmed`;
+      document.getElementById('wifePickCountText').textContent = `${wife} Wife's Picks`;
+    }
+
+    // View Switchers: Lodging, Notes, Checklist
+    function renderLodgingView(mount) {
+      mount.innerHTML = `
+        <div class="space-y-6">
+          <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-xl font-serif font-bold text-white">Lodging &amp; Minivan Parking Rules</h2>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-bold font-mono">&lt; HK$1,600 Target</span>
+            </div>
+            <p class="text-xs text-slate-400">Strict parking guidelines for our 7-seater Toyota Noah 90 (Height 1,895mm – 1,925mm E-Four with roof rails).</p>
+          </div>
+
+          <!-- Taipei Lodging -->
+          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Taipei 22h Layover · Mar 27</span>
+              <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,250 – HK$1,550</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Cosmos Hotel Taipei (M3) or Caesar Park Taipei (M6)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Direct underground lift access from Airport MRT A1 concourse without stepping outside into rain or lifting heavy bags down stairs.</p>
+            <div class="p-2.5 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-slate-400 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-nordic-cedar shrink-0"></i>
+              <span>Zero subway transfers needed with 5 people and 5 suitcases.</span>
+            </div>
+          </div>
+
+          <!-- Furano Base -->
+          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Furano 5-Night Base · Mar 28 – Apr 2</span>
+              <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,450 / nt</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Fresh Powder Apartments or Chalet Fuyuri</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">2-Bedroom serviced chalet with in-room washer/dryer, full kitchen, drying room, and wide ground-level private parking right outside.</p>
+            <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>Free open-air parking lot. Zero clearance limits for 7-seater minivans.</span>
+            </div>
+          </div>
+
+          <!-- Sapporo Finale -->
+          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Sapporo Central · Apr 2 – Apr 4</span>
+              <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,350 / nt</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Minn Sapporo Odori Station Suite</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Spacious 52㎡ family apartment with kitchenette and drum washer/dryer. Minivan dropped in central Sapporo on Apr 2 before 19:00 to save city parking fees!</p>
+            <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <span>WARNING: Most Sapporo downtown garages are 1.55m mechanical towers! Minivan return on Apr 2 bypasses this completely.</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWifeNotesView(mount) {
+      let notesCount = 0;
+      let html = `
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
+            <h2 class="text-xl font-serif font-bold text-white mb-1">Wife's Co-Edit &amp; Revision Dashboard</h2>
+            <p class="text-xs text-slate-400">All inline notes and status votes collected across the itinerary. Tap "Share Updated Link" to send revisions to Jason or Hermes.</p>
+          </div>
+      `;
+
+      TRIP_DAYS.forEach(d => {
+        d.items.forEach(it => {
+          const st = COLLAB_STATE[it.id];
+          if (st && (st.status !== 'none' || (st.note && st.note.trim() !== ''))) {
+            notesCount++;
+            html += `
+              <div class="p-4 rounded-xl bg-nordic-card border border-nordic-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-nordic-cedar">${d.n} · ${it.time}</div>
+                  <div class="text-sm font-bold text-white">${it.name}</div>
+                  ${st.note ? `<div class="text-xs text-rose-300 mt-1"><b>Note:</b> ${st.note}</div>` : ''}
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-nordic-surface border border-nordic-border text-slate-200">
+                    Status: <b class="text-nordic-cedar uppercase">${st.status}</b>
+                  </span>
+                  <button class="px-2.5 py-1 rounded-lg text-xs bg-nordic-border text-white tap-scale" onclick="switchDay(${TRIP_DAYS.indexOf(d)})">
+                    View
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+        });
+      });
+
+      if (notesCount === 0) {
+        html += `
+          <div class="text-center py-12 bg-nordic-surface/40 rounded-2xl border border-dashed border-nordic-border">
+            <p class="text-sm text-slate-400">No votes or notes added yet! Tap on any card in the timeline to vote or write comments.</p>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      mount.innerHTML = html;
+    }
+
+    function renderChecklistView(mount) {
+      mount.innerHTML = `
+        <div class="space-y-6">
+          <!-- Budget Breakdown -->
+          <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
+            <h2 class="text-xl font-serif font-bold text-white mb-2">Estimated Family Budget (5 Pax)</h2>
+            <div class="divide-y divide-nordic-border text-xs">
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">EVA Air Return Flights (5 Pax)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$9,750 (~¥190,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">Taipei Cosmos / Caesar Park (1 Nt)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$1,450 (~¥28,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">Furano 2BR Serviced Chalet (5 Nts)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$7,250 (~¥140,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">Sapporo Central Odori Suite (2 Nts)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$2,700 (~¥52,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">7-Seater 4WD Minivan Rental (5 Days)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$3,325 (~¥65,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">Pandaruman Kids Ski Camp (2 Days)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$1,430 (~¥28,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-slate-300">Adult Lift Tickets (SPGR Club Rate)</span>
+                <span class="font-mono text-nordic-cedar font-bold">HK$1,850 (~¥36,000)</span>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <span class="text-emerald-400 font-bold">Kids Lift Tickets (Ages 11, 8, 6)</span>
+                <span class="font-mono text-emerald-400 font-bold">100% FREE</span>
+              </div>
+              <div class="py-3 flex justify-between text-sm font-bold text-white border-t border-nordic-border">
+                <span>Total Fixed Core Budget</span>
+                <span class="font-mono text-nordic-cedar">~HK$27,755</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Trip Checklist -->
+          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+            <h3 class="text-lg font-bold text-white">Critical Pre-Trip Checklist</h3>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
+                <span class="text-slate-300"><b class="text-white">Taiwan Entry Permit (入臺許可證):</b> File online for free multiple-entry permit for HK passport holders.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
+                <span class="text-slate-300"><b class="text-white">Jason’s IDP (International Driving Permit):</b> Issued at HK Transport Dept; required at Toyota/Nissan depot.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
+                <span class="text-slate-300"><b class="text-white">Pandaruman Reservation (Mar 30–31):</b> Book 6yo into English/Chinese session before seasonal close.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
+                <span class="text-slate-300"><b class="text-white">SPGR Seibu Membership:</b> Sign up online free for Prince Hotel lift pass spring discount (¥6,000 vs ¥9,000).</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" class="rounded border-slate-700 bg-nordic-surface text-nordic-cedar focus:ring-0 mt-0.5">
+                <span class="text-slate-300"><b class="text-white">Visit Japan Web:</b> Register QR codes for all 5 pax for streamlined Chitose immigration &amp; tax-free shopping.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Share & Copy Handlers
+    document.getElementById('btnShareRevisions').onclick = () => {
+      const serialized = btoa(JSON.stringify(COLLAB_STATE));
+      const url = window.location.origin + window.location.pathname + '#plan=' + encodeURIComponent(serialized);
+      navigator.clipboard.writeText(url).then(() => {
+        alert("✨ Updated link copied to clipboard! Send this to Nikki or open on her phone to see all your revisions.");
+      }).catch(() => {
+        prompt("Copy this link:", url);
+      });
+    };
+
+    document.getElementById('btnCopyHermes').onclick = () => {
+      let text = "📋 REVISIONS FROM JASON & NIKKI FOR HERMES:\n\n";
+      let count = 0;
+      TRIP_DAYS.forEach(d => {
+        d.items.forEach(it => {
+          const st = COLLAB_STATE[it.id];
+          if (st && (st.status !== 'none' || (st.note && st.note.trim() !== ''))) {
+            count++;
+            text += `• [${d.n} ${it.time}] ${it.name}\n  Status: ${st.status.toUpperCase()}\n`;
+            if (st.note) text += `  Wife's Note: "${st.note}"\n`;
+          }
+        });
+      });
+      if (count === 0) text += "No explicit status votes or notes logged yet.";
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied revisions diff! You can now paste this directly into chat for Hermes to process.");
+      }).catch(() => {
+        prompt("Copy revisions summary:", text);
+      });
+    };
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.classList.remove('active', 'bg-white', 'text-black');
+          b.classList.add('bg-nordic-surface', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-white', 'text-black');
+        btn.classList.remove('bg-nordic-surface', 'text-slate-300');
+        CURRENT_FILTER = btn.dataset.filter;
+        renderContent();
+      };
+    });
+
+    // View Switcher Buttons
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.view-btn').forEach(b => {
+          b.classList.remove('active', 'border-nordic-cedar', 'text-nordic-cedar');
+          b.classList.add('border-nordic-border', 'text-slate-400');
+        });
+        btn.classList.add('active', 'border-nordic-cedar', 'text-nordic-cedar');
+        btn.classList.remove('border-nordic-border', 'text-slate-400');
+        
+        CURRENT_VIEW = btn.dataset.view;
+        document.getElementById('daysCarouselSec').style.display = CURRENT_VIEW === 'timeline' ? 'block' : 'none';
+        renderContent();
+      };
+    });
+
+    window.onload = loadTripData;
+  </script>
+</body>
+</html>
