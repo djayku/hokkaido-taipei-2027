@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Taipei &amp; Hokkaido 2027 · Family Travel Planner</title>
-  <meta name="description" content="Clean Nordic-Japanese winter editorial travel companion & collaborative planner for Jason, Nikki, and our 3 kids (aged 11, 8, and 6) from Hong Kong to Taipei & Hokkaido (Mar 27 – Apr 4, 2027).">
+  <title>Taipei &amp; Hokkaido 2027 · Condé Nast Traveller Edition</title>
+  <meta name="description" content="An award-winning editorial travel companion & collaborative planner curated for Jason, Nikki, and our 3 kids (aged 11, 8, and 6).">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0c0f14">
+  <meta name="theme-color" content="#08090d">
 
   <!-- Google Fonts & Tailwind CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,17 +23,18 @@
       theme: {
         extend: {
           colors: {
-            nordic: {
-              bg: '#0c0f14',
-              surface: '#141821',
-              card: '#1a202c',
-              elevated: '#222a3a',
-              border: '#2a3447',
-              cedar: '#c29b68',
-              slate: '#8492a6',
-              indigo: '#4f72b2',
-              terracotta: '#d96b43',
-              emerald: '#3cb371'
+            cnt: {
+              bg: '#08090d',
+              surface: '#11131a',
+              card: '#161922',
+              elevated: '#1f2330',
+              border: '#282d3e',
+              gold: '#dfb872',
+              champagne: '#f7e3ba',
+              rose: '#f48fb1',
+              emerald: '#48d194',
+              sapphire: '#62a5f7',
+              muted: '#8b93a8'
             }
           },
           fontFamily: {
@@ -48,147 +49,166 @@
 
   <style>
     :root {
-      --safe-top: env(safe-area-inset-top, 20px);
-      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --safe-top: env(safe-area-inset-top, 24px);
+      --safe-bottom: env(safe-area-inset-bottom, 24px);
+      --cnt-ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
     body {
-      background-color: #0c0f14;
-      color: #f1f5f9;
+      background-color: #08090d;
+      color: #f1f4f9;
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .glass-nav {
-      background: rgba(12, 15, 20, 0.85);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(8, 9, 13, 0.82);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .tap-scale { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
-    .tap-scale:active { transform: scale(0.97); }
+    .card-spring {
+      transition: transform 0.25s var(--cnt-ease), box-shadow 0.25s var(--cnt-ease), border-color 0.25s var(--cnt-ease);
+    }
+    .card-spring:active {
+      transform: scale(0.985);
+    }
+    .tap-press {
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .tap-press:active {
+      transform: scale(0.94);
+      opacity: 0.85;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #ffffff 30%, #dfb872 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-28">
+<body class="min-h-screen pb-32">
 
-  <!-- Top Sticky Navigation Bar -->
-  <header class="sticky top-0 z-50 glass-nav pt-[var(--safe-top)] px-4 py-3">
+  <!-- Top Editorial Header Bar -->
+  <header class="sticky top-0 z-50 glass-nav pt-[var(--safe-top)] px-4 py-3.5">
     <div class="max-w-4xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-nordic-cedar">Jason, Nikki &amp; Kids (11, 8, 6)</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-amber-500/10 border border-amber-500/30 text-cnt-gold">
+          Condé Nast Traveller Edition
+        </span>
+        <span class="text-xs font-semibold text-slate-400 hidden sm:inline">Jason, Nikki &amp; Kids</span>
       </div>
       <div class="flex items-center gap-2">
-        <button id="btnShareRevisions" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nordic-elevated border border-nordic-border text-xs font-semibold text-nordic-cedar tap-scale hover:bg-nordic-border">
+        <button id="btnShareRevisions" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cnt-elevated border border-cnt-border text-xs font-semibold text-cnt-gold tap-press hover:border-cnt-gold">
           <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-          <span>Share Updated Link</span>
+          <span>Share Link</span>
         </button>
-        <button id="btnCopyHermes" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nordic-cedar text-black text-xs font-bold tap-scale hover:opacity-90">
+        <button id="btnCopyHermes" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cnt-gold text-black text-xs font-bold tap-press hover:bg-cnt-champagne">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span>Copy Revisions for Hermes</span>
+          <span>Copy for Hermes</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Header & Trip Overview -->
-  <section class="max-w-4xl mx-auto px-4 pt-6 pb-4">
-    <div class="flex flex-wrap items-center gap-2 mb-3">
-      <!-- Countdown Badge -->
-      <div id="countdownBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-bold font-mono">
-        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+  <!-- Editorial Hero Presentation -->
+  <section class="max-w-4xl mx-auto px-4 pt-8 pb-4">
+    <div class="flex flex-wrap items-center gap-2 mb-3.5">
+      <!-- Countdown Pill -->
+      <div id="countdownBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-cnt-gold text-xs font-mono font-bold">
+        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
         <span id="countdownText">Calculating...</span>
       </div>
-      <!-- Flights Pill -->
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nordic-surface border border-nordic-border text-xs font-semibold text-slate-300">
-        <i data-lucide="plane" class="w-3.5 h-3.5 text-nordic-cedar"></i>
-        <span>EVA Air BR892 / BR116 / BR115</span>
+      <!-- Flight Summary Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cnt-surface border border-cnt-border text-xs font-semibold text-slate-300">
+        <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-cnt-gold"></i>
+        <span>EVA Air BR892 · BR116 · BR115</span>
       </div>
-      <!-- Lodging Budget Tracker -->
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-        <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-        <span>Lodging Budget Target: &lt; HK$1,600 / nt</span>
+      <!-- Lodging Target -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold font-mono">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        <span>Lodging Target: &lt; HK$1,600 / nt</span>
       </div>
     </div>
 
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-white mb-2">
-      Taipei &amp; Hokkaido <span class="italic font-light text-nordic-cedar">Family Expedition</span>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight text-white mb-2 leading-tight">
+      Hokkaido &amp; Taipei <span class="italic font-normal text-cnt-gold">Winter Odyssey</span>
     </h1>
-    <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed mb-6">
-      March 27 – April 4, 2027 · A bespoke family journey for 5 from Hong Kong to Taipei (22h transit stopover), Furano (5-night chalet base, 3 ski days &amp; Pandaruman), 3-onsen thermal rotation, and Sapporo capital finale.
+    <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed mb-6 font-light">
+      A curated 8-night family expedition for Jason, Nikki, and our 3 kids (aged 11, 8, and 6). From Taipei's lantern-lit culinary markets to Furano's uncrowded spring powder, 3 volcanic onsen rotations, and Sapporo's vibrant capital dining.
     </p>
 
-    <!-- Quick View Switcher -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 border-b border-nordic-border pb-4">
-      <button class="view-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-cedar text-nordic-cedar text-xs font-bold tap-scale" data-view="timeline">
-        <i data-lucide="calendar-days" class="w-4 h-4"></i>
-        <span>Timeline View</span>
+    <!-- Quick View Mode Switcher -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 border-b border-cnt-border pb-5">
+      <button class="view-btn active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-cnt-surface border border-cnt-gold text-cnt-gold text-xs font-bold tap-press" data-view="timeline">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>Timeline Itinerary</span>
       </button>
-      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="lodging">
+      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-cnt-surface border border-cnt-border text-slate-400 text-xs font-semibold tap-press hover:text-white" data-view="lodging">
         <i data-lucide="hotel" class="w-4 h-4"></i>
-        <span>Lodging &amp; Parking</span>
+        <span>Lodging &amp; Minivan</span>
       </button>
-      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="notes">
+      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-cnt-surface border border-cnt-border text-slate-400 text-xs font-semibold tap-press hover:text-white" data-view="notes">
         <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
-        <span>Wife's Co-Edit &amp; Notes</span>
+        <span>Wife's Co-Edit</span>
       </button>
-      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-nordic-surface border border-nordic-border text-slate-400 text-xs font-semibold tap-scale hover:text-white" data-view="checklist">
-        <i data-lucide="check-square" class="w-4 h-4"></i>
+      <button class="view-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-cnt-surface border border-cnt-border text-slate-400 text-xs font-semibold tap-press hover:text-white" data-view="checklist">
+        <i data-lucide="wallet" class="w-4 h-4"></i>
         <span>Budget &amp; Checklist</span>
       </button>
     </div>
   </section>
 
-  <!-- Horizontal Days Bar (Timeline Mode) -->
-  <section id="daysCarouselSec" class="border-y border-nordic-border bg-nordic-surface/40 py-3 mb-4">
+  <!-- Horizontal Story Chapters (Day Carousel) -->
+  <section id="daysCarouselSec" class="border-y border-cnt-border bg-cnt-surface/40 py-3 mb-5">
     <div class="max-w-4xl mx-auto px-4 overflow-x-auto hide-scrollbar flex items-center gap-2.5" id="dayTabsMount">
       <!-- Injected via JS -->
     </div>
   </section>
 
-  <!-- Role & Interest Filter Bar -->
+  <!-- Filter Bar -->
   <section class="max-w-4xl mx-auto px-4 mb-6">
     <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1" id="filterPillMount">
-      <button class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white text-black tap-scale" data-filter="all">
-        All Items
+      <button class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-white text-black tap-press" data-filter="all">
+        All Stops
       </button>
-      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-nordic-indigo hover:text-white" data-filter="ski">
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cnt-surface border border-cnt-border text-slate-300 tap-press hover:border-cnt-sapphire hover:text-white" data-filter="ski">
         🎿 Kids Ski &amp; Pandaruman
       </button>
-      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-rose-400 hover:text-white" data-filter="wife">
-        🛍️ Wife's Non-Ski &amp; Shopping
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cnt-surface border border-cnt-border text-slate-300 tap-press hover:border-cnt-rose hover:text-white" data-filter="wife">
+        🛍️ Nikki's Track &amp; Shopping
       </button>
-      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-emerald-400 hover:text-white" data-filter="onsen">
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cnt-surface border border-cnt-border text-slate-300 tap-press hover:border-cnt-emerald hover:text-white" data-filter="onsen">
         ♨️ 3-Onsen Rotation
       </button>
-      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-nordic-terracotta hover:text-white" data-filter="food">
-        🍜 Tabelog Food
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cnt-surface border border-cnt-border text-slate-300 tap-press hover:border-amber-400 hover:text-white" data-filter="food">
+        🍜 Tabelog Dining
       </button>
-      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-nordic-cedar hover:text-white" data-filter="lodging">
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cnt-surface border border-cnt-border text-slate-300 tap-press hover:border-cnt-gold hover:text-white" data-filter="lodging">
         🏨 Lodging &amp; Parking
       </button>
-      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-nordic-surface border border-nordic-border text-slate-300 tap-scale hover:border-blue-400 hover:text-white" data-filter="mrt">
+      <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-cnt-surface border border-cnt-border text-slate-300 tap-press hover:border-cyan-400 hover:text-white" data-filter="mrt">
         🚆 MRT &amp; Transit
       </button>
     </div>
   </section>
 
-  <!-- Main Dynamic Mount -->
+  <!-- Main Feed Mount -->
   <main class="max-w-4xl mx-auto px-4" id="mainMount">
     <!-- Day Header and Cards Injected via JS -->
   </main>
 
-  <!-- Bottom Quick Status Bar -->
-  <div class="fixed bottom-0 left-0 right-0 glass-nav py-3 px-4 pb-[calc(var(--safe-bottom)+10px)] z-40 border-t border-nordic-border">
+  <!-- Bottom Navigation Status Bar -->
+  <div class="fixed bottom-0 left-0 right-0 glass-nav py-3.5 px-4 pb-[calc(var(--safe-bottom)+12px)] z-40 border-t border-cnt-border">
     <div class="max-w-4xl mx-auto flex items-center justify-between text-xs">
       <div class="flex items-center gap-2 text-slate-400">
         <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
         <span id="confirmedCountText">0 Confirmed</span>
         <span class="text-slate-600">·</span>
         <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
-        <span id="wifePickCountText">0 Wife's Picks</span>
+        <span id="wifePickCountText">0 Nikki's Picks</span>
       </div>
-      <div class="flex items-center gap-1.5 text-nordic-cedar font-medium">
+      <div class="flex items-center gap-1.5 text-cnt-gold font-medium">
         <span id="saveStatusText">Auto-saved to device</span>
       </div>
     </div>
@@ -202,11 +222,7 @@
 
     // Collaborative State: itemId -> { status, note }
     let COLLAB_STATE = JSON.parse(localStorage.getItem('ht2027_collab') || '{}');
-
-    // Checklist State
     let CHECKLIST_STATE = JSON.parse(localStorage.getItem('ht2027_checklist') || '{}');
-
-    // Budget Multipliers / Active Toggles
     let BUDGET_CURRENCY = 'hkd';
 
     function updateCountdown() {
@@ -219,7 +235,7 @@
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      document.getElementById('countdownText').textContent = `${days} Days to Mar 27, 2027 (${days * 24 + hours}h)`;
+      document.getElementById('countdownText').textContent = `${days} Days to Mar 27 (${days * 24 + hours}h)`;
     }
 
     async function loadTripData() {
@@ -259,12 +275,12 @@
       mount.innerHTML = TRIP_DAYS.map((d, i) => {
         const isActive = i === CURRENT_DAY_INDEX;
         return `
-          <button class="day-tab px-4 py-2 rounded-xl text-left border tap-scale whitespace-nowrap transition-all ${
+          <button class="day-tab px-4 py-2 rounded-xl text-left border tap-press whitespace-nowrap transition-all ${
             isActive 
-              ? 'bg-nordic-elevated border-nordic-cedar text-white ring-1 ring-nordic-cedar/50' 
-              : 'bg-nordic-surface border-nordic-border text-slate-400 hover:text-white'
+              ? 'bg-cnt-elevated border-cnt-gold text-white ring-1 ring-cnt-gold/50' 
+              : 'bg-cnt-surface border-cnt-border text-slate-400 hover:text-white'
           }" onclick="switchDay(${i})">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-nordic-cedar">${d.n} · ${d.date}</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-cnt-gold">${d.n} · ${d.date}</div>
             <div class="text-xs font-bold truncate max-w-[140px]">${d.place.split('→')[0].trim()}</div>
           </button>
         `;
@@ -305,9 +321,9 @@
 
       let html = `
         <!-- Day Banner -->
-        <div class="p-5 rounded-2xl bg-gradient-to-br from-nordic-surface to-nordic-card border border-nordic-border mb-6 relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-nordic-cedar via-nordic-indigo to-nordic-emerald"></div>
-          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-nordic-cedar mb-1">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-cnt-surface to-cnt-card border border-cnt-border mb-6 relative overflow-hidden shadow-2xl">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cnt-gold via-cnt-sapphire to-cnt-emerald"></div>
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-cnt-gold mb-1">
             <span>${day.n}</span>
             <span>·</span>
             <span>${day.date}</span>
@@ -315,17 +331,17 @@
             <span>${day.place}</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-serif font-bold text-white mb-2">${day.title}</h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${day.note}</p>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">${day.note}</p>
         </div>
 
-        <!-- Cards List -->
-        <div class="space-y-6">
+        <!-- Cards Feed -->
+        <div class="space-y-7">
       `;
 
       if (items.length === 0) {
         html += `
-          <div class="text-center py-12 bg-nordic-surface/40 rounded-2xl border border-dashed border-nordic-border">
-            <p class="text-sm text-slate-400">No events matching "${CURRENT_FILTER}" on this day.</p>
+          <div class="text-center py-16 bg-cnt-surface/40 rounded-2xl border border-dashed border-cnt-border">
+            <p class="text-sm text-slate-400">No stops matching "${CURRENT_FILTER}" on ${day.n}.</p>
           </div>
         `;
       } else {
@@ -341,42 +357,42 @@
 
       const statusBadges = {
         'confirmed': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950/80 border border-emerald-500/40 text-emerald-300">✅ Confirmed</span>',
-        'wife': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950/80 border border-rose-500/40 text-rose-300">💖 Wife\'s Pick</span>',
+        'wife': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950/80 border border-rose-500/40 text-rose-300">💖 Nikki\'s Pick</span>',
         'discuss': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950/80 border border-amber-500/40 text-amber-300">🤔 Discuss</span>',
         'skip': '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-950/80 border border-red-500/40 text-red-300 line-through">❌ Skip</span>',
         'none': ''
       };
 
       const categoryBadges = {
-        'ski': 'bg-blue-950/60 border-blue-500/30 text-blue-300',
-        'wife': 'bg-rose-950/60 border-rose-500/30 text-rose-300',
-        'onsen': 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300',
-        'food': 'bg-amber-950/60 border-amber-500/30 text-amber-300',
-        'lodging': 'bg-purple-950/60 border-purple-500/30 text-purple-300',
-        'mrt': 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300'
+        'ski': 'bg-blue-950/80 border-blue-500/40 text-blue-300',
+        'wife': 'bg-rose-950/80 border-rose-500/40 text-rose-300',
+        'onsen': 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300',
+        'food': 'bg-amber-950/80 border-amber-500/40 text-amber-300',
+        'lodging': 'bg-purple-950/80 border-purple-500/40 text-purple-300',
+        'mrt': 'bg-cyan-950/80 border-cyan-500/40 text-cyan-300'
       };
 
       return `
-        <article class="bg-nordic-card border border-nordic-border rounded-2xl overflow-hidden shadow-xl hover:border-slate-600 transition-all" id="card-${it.id}">
+        <article class="card-spring bg-cnt-card border border-cnt-border rounded-2xl overflow-hidden shadow-2xl hover:border-slate-500" id="card-${it.id}">
           
-          <!-- Image Banner with Smart Fallback -->
-          <div class="relative h-48 sm:h-56 w-full bg-nordic-elevated overflow-hidden">
+          <!-- Full-bleed Editorial Photo -->
+          <div class="relative h-52 sm:h-64 w-full bg-cnt-elevated overflow-hidden">
             <img src="${it.photo}" 
                  alt="${it.name}" 
                  loading="lazy" 
-                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                 class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                  onerror="this.onerror=null; this.src='${it.fallback}';">
             
-            <div class="absolute inset-0 bg-gradient-to-t from-nordic-card via-transparent to-black/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-cnt-card via-transparent to-black/40"></div>
             
             <!-- Time Badge -->
-            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold flex items-center gap-1.5">
-              <i data-lucide="clock" class="w-3.5 h-3.5 text-nordic-cedar"></i>
+            <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-bold flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-cnt-gold"></i>
               <span>${it.time}</span>
             </div>
 
             <!-- Category & Status Badge -->
-            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+            <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
               ${statusBadges[st.status] || ''}
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border backdrop-blur-md ${categoryBadges[it.cat] || 'bg-slate-900/80 border-slate-700 text-slate-300'}">
                 ${it.cat}
@@ -385,36 +401,36 @@
 
             <!-- Transit Connector Strip -->
             ${it.transit ? `
-              <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/10 text-xs font-medium text-nordic-cedar flex items-center gap-2">
-                <i data-lucide="navigation" class="w-3.5 h-3.5 shrink-0"></i>
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 px-3.5 py-2 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 text-xs font-medium text-cnt-champagne flex items-center gap-2">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-cnt-gold shrink-0"></i>
                 <span class="truncate">${it.transit}</span>
               </div>
             ` : ''}
           </div>
 
           <!-- Card Body -->
-          <div class="p-4 sm:p-5 space-y-3.5">
+          <div class="p-5 sm:p-6 space-y-4">
             <div>
-              <h3 class="text-lg font-bold text-white leading-snug">${it.name}</h3>
+              <h3 class="text-xl font-bold text-white leading-snug">${it.name}</h3>
               ${it.jp ? `<div class="text-xs text-slate-400 font-medium mt-0.5">${it.jp}</div>` : ''}
             </div>
 
             <!-- Closure / Alert Warning -->
             ${it.alert ? `
-              <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs flex items-start gap-2">
+              <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs flex items-start gap-2.5">
                 <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
                 <div class="leading-relaxed font-medium">${it.alert}</div>
               </div>
             ` : ''}
 
             <!-- Why Must-Do -->
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              <b class="text-nordic-cedar font-semibold">Why It's a Must-Do:</b> ${it.why}
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
+              <b class="text-cnt-gold font-semibold font-sans">Why It's a Must-Do:</b> ${it.why}
             </p>
 
             <!-- Nikki's Special Track -->
             ${it.wife_tip ? `
-              <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/25 text-rose-200 text-xs leading-relaxed flex items-start gap-2">
+              <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/30 text-rose-200 text-xs leading-relaxed flex items-start gap-2.5">
                 <i data-lucide="heart" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
                 <div><b class="text-rose-300 font-bold">Wife &amp; Kids Tip:</b> ${it.wife_tip}</div>
               </div>
@@ -423,7 +439,7 @@
             <!-- Tabelog & Must-Order Dishes -->
             ${it.tabelog ? `
               <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <span class="px-2 py-0.5 rounded-md bg-amber-950/80 border border-amber-500/30 text-amber-300 font-bold font-mono">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-950/80 border border-amber-500/40 text-amber-300 font-bold font-mono">
                   ★ ${it.tabelog}
                 </span>
                 ${it.dishes ? `<span class="text-slate-400"><b class="text-slate-300 font-semibold">Must-Order:</b> ${it.dishes}</span>` : ''}
@@ -432,46 +448,46 @@
 
             <!-- Parking / Station Exit Pill -->
             ${it.parking ? `
-              <div class="p-2 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-slate-300 flex items-center gap-2">
-                <i data-lucide="car" class="w-4 h-4 text-nordic-emerald shrink-0"></i>
+              <div class="p-2.5 rounded-xl bg-cnt-surface border border-cnt-border text-xs text-slate-300 flex items-center gap-2.5">
+                <i data-lucide="car" class="w-4 h-4 text-emerald-400 shrink-0"></i>
                 <span class="truncate font-mono text-[11px]">${it.parking}</span>
               </div>
             ` : ''}
 
             <!-- Hours & Cost Meta Row -->
-            <div class="pt-2 border-t border-nordic-border/70 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+            <div class="pt-2.5 border-t border-cnt-border flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
               <div class="flex items-center gap-1.5">
                 <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500"></i>
                 <span>${it.hours || 'Regular Hours'}</span>
               </div>
               <div class="flex items-center gap-3">
-                ${it.tier ? `<span class="font-mono text-nordic-cedar font-semibold">${it.tier}</span>` : ''}
+                ${it.tier ? `<span class="font-mono text-cnt-gold font-semibold">${it.tier}</span>` : ''}
                 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.maps || it.name)}" 
                    target="_blank" 
                    rel="noopener" 
-                   class="inline-flex items-center gap-1 text-nordic-cedar hover:underline font-bold">
+                   class="inline-flex items-center gap-1 text-cnt-gold hover:underline font-bold">
                   <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                   <span>📍 Google Maps</span>
                 </a>
               </div>
             </div>
 
-            <!-- Interactive Voting & Status Selector -->
-            <div class="pt-3 border-t border-nordic-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <!-- Interactive Status & Voting -->
+            <div class="pt-3.5 border-t border-cnt-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
               <div class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'confirmed' ? 'bg-emerald-900 border-emerald-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold tap-press border whitespace-nowrap ${st.status === 'confirmed' ? 'bg-emerald-900 border-emerald-400 text-white' : 'bg-cnt-surface border-cnt-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'confirmed')">
                   ✅ Confirmed
                 </button>
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'wife' ? 'bg-rose-900 border-rose-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold tap-press border whitespace-nowrap ${st.status === 'wife' ? 'bg-rose-900 border-rose-400 text-white' : 'bg-cnt-surface border-cnt-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'wife')">
-                  💖 Wife's Pick
+                  💖 Nikki's Pick
                 </button>
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'discuss' ? 'bg-amber-900 border-amber-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold tap-press border whitespace-nowrap ${st.status === 'discuss' ? 'bg-amber-900 border-amber-400 text-white' : 'bg-cnt-surface border-cnt-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'discuss')">
                   🤔 Discuss
                 </button>
-                <button class="status-btn px-2.5 py-1 rounded-lg text-xs font-semibold tap-scale border whitespace-nowrap ${st.status === 'skip' ? 'bg-red-900 border-red-400 text-white' : 'bg-nordic-surface border-nordic-border text-slate-400'}" 
+                <button class="status-btn px-3 py-1.5 rounded-lg text-xs font-semibold tap-press border whitespace-nowrap ${st.status === 'skip' ? 'bg-red-900 border-red-400 text-white' : 'bg-cnt-surface border-cnt-border text-slate-400'}" 
                         onclick="setItemStatus('${it.id}', 'skip')">
                   ❌ Skip
                 </button>
@@ -484,8 +500,8 @@
                 <input type="text" 
                        id="note-input-${it.id}" 
                        value="${st.note || ''}" 
-                       placeholder="Add inline note or revision for Nikki / Jason..." 
-                       class="w-full px-3 py-2 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-nordic-cedar"
+                       placeholder="Add note or revision for Nikki / Jason..." 
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-cnt-surface border border-cnt-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cnt-gold"
                        onblur="saveItemNote('${it.id}', this.value)"
                        onkeydown="if(event.key==='Enter'){ this.blur(); }">
               </div>
@@ -534,58 +550,58 @@
         if (COLLAB_STATE[k].status === 'wife') wife++;
       }
       document.getElementById('confirmedCountText').textContent = `${conf} Confirmed`;
-      document.getElementById('wifePickCountText').textContent = `${wife} Wife's Picks`;
+      document.getElementById('wifePickCountText').textContent = `${wife} Nikki's Picks`;
     }
 
     // View: Lodging & Parking
     function renderLodgingView(mount) {
       mount.innerHTML = `
         <div class="space-y-6">
-          <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
+          <div class="p-6 rounded-2xl bg-cnt-surface border border-cnt-border shadow-xl">
             <div class="flex items-center justify-between mb-2">
-              <h2 class="text-xl font-serif font-bold text-white">Lodging &amp; Minivan Parking Rules</h2>
+              <h2 class="text-xl font-serif font-bold text-white">Lodging &amp; Minivan Parking Protocol</h2>
               <span class="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-bold font-mono">&lt; HK$1,600 / nt Target</span>
             </div>
-            <p class="text-xs text-slate-400">Explicit parking guidelines for our 7-seater Toyota Noah/Voxy or Nissan Serena (Height >1.85m; strictly prohibited from entering 1.55m mechanical parking towers).</p>
+            <p class="text-xs text-slate-400 font-light">Comprehensive parking &amp; transit clearance rules for our 7-seater Toyota Noah/Voxy or Nissan Serena (Height >1.85m).</p>
           </div>
 
           <!-- Taipei Lodging -->
-          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+          <div class="p-5 rounded-2xl bg-cnt-card border border-cnt-border space-y-3 shadow-xl">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Taipei 22h Stopover · Mar 27 (1 Night)</span>
+              <span class="text-xs font-bold text-cnt-gold uppercase tracking-wider">Taipei 22h Stopover · Mar 27 (1 Night)</span>
               <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,250 – HK$1,550</span>
             </div>
             <h3 class="text-lg font-bold text-white">Cosmos Hotel Taipei (Exit M3) or Caesar Park Taipei (Exit M6)</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Family Quad Room or Station Suite / 2 connecting rooms right above Taipei Main Station. Direct elevator access from Airport MRT A1 station concourse without outdoor stairs.</p>
-            <div class="p-3 rounded-xl bg-nordic-surface border border-nordic-border text-xs text-slate-300 flex items-center gap-2">
+            <p class="text-xs text-slate-300 leading-relaxed font-light">Family Quad Room or Station Suite / 2 connecting rooms right above Taipei Main Station. Direct elevator access from Airport MRT A1 concourse without stepping outside into rain or lifting heavy bags down stairs.</p>
+            <div class="p-3 rounded-xl bg-cnt-surface border border-cnt-border text-xs text-slate-300 flex items-center gap-2.5">
               <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>Zero subway transfers needed with 5 family members and 5 suitcases. Under HK$1,600 budget target.</span>
+              <span>Zero subway transfers with 5 people and 5 suitcases. Under HK$1,600 budget target.</span>
             </div>
           </div>
 
           <!-- Furano Base -->
-          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+          <div class="p-5 rounded-2xl bg-cnt-card border border-cnt-border space-y-3 shadow-xl">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Furano 5-Night Base · Mar 28 – Apr 2 (5 Nights)</span>
+              <span class="text-xs font-bold text-cnt-gold uppercase tracking-wider">Furano 5-Night Base · Mar 28 – Apr 2 (5 Nights)</span>
               <span class="text-xs font-bold text-emerald-400 font-mono">HK$1,450 / nt</span>
             </div>
             <h3 class="text-lg font-bold text-white">Fresh Powder Apartments &amp; Chalet OR Chalet Fuyuri</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">2BR/3BR luxury condo with full kitchen, in-unit washer/dryer, drying room, or Chalet Fuyuri (87 sqm 2BR condo). Dedicated free flat open-air parking directly in front.</p>
-            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2">
+            <p class="text-xs text-slate-300 leading-relaxed font-light">2BR/3BR luxury condo with full kitchen, in-unit washer/dryer, drying room, or Chalet Fuyuri (87 sqm 2BR condo). Dedicated free flat open-air parking directly in front.</p>
+            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2.5">
               <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
               <span>Free flat on-site parking. Unrestricted height clearance for 7-seater minivan. Unpack once for 5 days!</span>
             </div>
           </div>
 
           <!-- Sapporo Finale -->
-          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+          <div class="p-5 rounded-2xl bg-cnt-card border border-cnt-border space-y-3 shadow-xl">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-nordic-cedar uppercase tracking-wider">Sapporo Central · Apr 2 – Apr 4 (2 Nights)</span>
+              <span class="text-xs font-bold text-cnt-gold uppercase tracking-wider">Sapporo Central · Apr 2 – Apr 4 (2 Nights)</span>
               <span class="text-xs font-bold text-emerald-400 font-mono">&lt; HK$1,600 / nt Target</span>
             </div>
             <h3 class="text-lg font-bold text-white">UCHI Living Stay Nakajima Park OR Sapporo Park Hotel / Premier Hotel</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">UCHI Living Stay Nakajima Park (2BR/3BR suite with free garage parking—verify 7-seater height) OR Sapporo Park Hotel / Premier Hotel Nakajima Park (2 connecting rooms + open-air flat surface parking lot).</p>
-            <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2">
+            <p class="text-xs text-slate-300 leading-relaxed font-light">UCHI Living Stay Nakajima Park (2BR/3BR suite with free garage parking—verify 7-seater height) OR Sapporo Park Hotel / Premier Hotel Nakajima Park (2 connecting rooms + open-air flat surface parking lot).</p>
+            <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 flex items-center gap-2.5">
               <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0"></i>
               <span>MINIVAN NOTICE: Mechanical parking towers in central Sapporo are strictly 1.55m max. Sapporo Park Hotel open-air flat surface lot accommodates our minivan with zero clearance issues.</span>
             </div>
@@ -599,9 +615,9 @@
       let notesCount = 0;
       let html = `
         <div class="space-y-4">
-          <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
-            <h2 class="text-xl font-serif font-bold text-white mb-1">Wife's Co-Edit &amp; Revision Dashboard</h2>
-            <p class="text-xs text-slate-400">All status votes and inline notes from Nikki &amp; Jason. Tap "Share Updated Link" or "Copy Revisions for Hermes" at top to export diffs.</p>
+          <div class="p-6 rounded-2xl bg-cnt-surface border border-cnt-border shadow-xl">
+            <h2 class="text-xl font-serif font-bold text-white mb-1">Nikki's Co-Edit &amp; Revision Dashboard</h2>
+            <p class="text-xs text-slate-400 font-light">All status votes and inline notes from Nikki &amp; Jason. Tap "Share Link" or "Copy for Hermes" at top to export diffs.</p>
           </div>
       `;
 
@@ -611,17 +627,17 @@
           if (st && (st.status !== 'none' || (st.note && st.note.trim() !== ''))) {
             notesCount++;
             html += `
-              <div class="p-4 rounded-xl bg-nordic-card border border-nordic-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="p-4 rounded-xl bg-cnt-card border border-cnt-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
                 <div>
-                  <div class="text-[10px] font-bold uppercase text-nordic-cedar">${d.n} · ${it.time}</div>
+                  <div class="text-[10px] font-bold uppercase text-cnt-gold">${d.n} · ${it.time}</div>
                   <div class="text-sm font-bold text-white">${it.name}</div>
                   ${st.note ? `<div class="text-xs text-rose-300 mt-1"><b>Nikki's Note:</b> "${st.note}"</div>` : ''}
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-nordic-surface border border-nordic-border text-slate-200">
-                    Status: <b class="text-nordic-cedar uppercase">${st.status}</b>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-cnt-surface border border-cnt-border text-slate-200">
+                    Status: <b class="text-cnt-gold uppercase">${st.status}</b>
                   </span>
-                  <button class="px-2.5 py-1 rounded-lg text-xs bg-nordic-border text-white tap-scale" onclick="switchDay(${TRIP_DAYS.indexOf(d)})">
+                  <button class="px-2.5 py-1 rounded-lg text-xs bg-cnt-border text-white tap-press" onclick="switchDay(${TRIP_DAYS.indexOf(d)})">
                     View Card
                   </button>
                 </div>
@@ -633,7 +649,7 @@
 
       if (notesCount === 0) {
         html += `
-          <div class="text-center py-12 bg-nordic-surface/40 rounded-2xl border border-dashed border-nordic-border">
+          <div class="text-center py-16 bg-cnt-surface/40 rounded-2xl border border-dashed border-cnt-border">
             <p class="text-sm text-slate-400">No revision votes or notes added yet! Tap on any card in the timeline to vote or write comments.</p>
           </div>
         `;
@@ -645,8 +661,6 @@
 
     // View: Budget & Checklist
     function renderChecklistView(mount) {
-      const JPY_RATE = 19.5; // 1 HKD = 19.5 JPY
-
       const items = [
         { name: 'Taipei Lodging (1 Night, Cosmos / Caesar Park)', hkd: 1450, jpy: 28275, note: 'Target < HK$1,600/nt' },
         { name: 'Furano 2BR/3BR Serviced Chalet (5 Nights)', hkd: 7250, jpy: 141375, note: 'Fresh Powder or Chalet Fuyuri' },
@@ -676,42 +690,42 @@
         <div class="space-y-6">
           
           <!-- Live Cost Estimator -->
-          <div class="p-5 rounded-2xl bg-nordic-surface border border-nordic-border">
+          <div class="p-6 rounded-2xl bg-cnt-surface border border-cnt-border shadow-xl">
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h2 class="text-xl font-serif font-bold text-white">Live Cost Estimator (8 Nights)</h2>
-                <p class="text-xs text-slate-400">Pre-loaded with verified rates for our family of 5.</p>
+                <p class="text-xs text-slate-400 font-light">Pre-loaded with verified rates for our family of 5.</p>
               </div>
-              <div class="flex items-center bg-nordic-card border border-nordic-border rounded-full p-1 text-xs font-bold">
-                <button class="px-2.5 py-1 rounded-full ${BUDGET_CURRENCY === 'hkd' ? 'bg-nordic-cedar text-black' : 'text-slate-400'}" onclick="toggleCurrency('hkd')">HKD</button>
-                <button class="px-2.5 py-1 rounded-full ${BUDGET_CURRENCY === 'jpy' ? 'bg-nordic-cedar text-black' : 'text-slate-400'}" onclick="toggleCurrency('jpy')">JPY</button>
+              <div class="flex items-center bg-cnt-card border border-cnt-border rounded-full p-1 text-xs font-bold">
+                <button class="px-2.5 py-1 rounded-full ${BUDGET_CURRENCY === 'hkd' ? 'bg-cnt-gold text-black' : 'text-slate-400'}" onclick="toggleCurrency('hkd')">HKD</button>
+                <button class="px-2.5 py-1 rounded-full ${BUDGET_CURRENCY === 'jpy' ? 'bg-cnt-gold text-black' : 'text-slate-400'}" onclick="toggleCurrency('jpy')">JPY</button>
               </div>
             </div>
 
-            <div class="divide-y divide-nordic-border text-xs">
+            <div class="divide-y divide-cnt-border text-xs">
               ${items.map(it => `
                 <div class="py-2.5 flex items-center justify-between">
                   <div>
                     <div class="font-medium text-slate-200">${it.name}</div>
                     <div class="text-[11px] text-slate-500">${it.note}</div>
                   </div>
-                  <div class="font-mono font-bold ${it.hkd === 0 ? 'text-emerald-400' : 'text-nordic-cedar'}">
+                  <div class="font-mono font-bold ${it.hkd === 0 ? 'text-emerald-400' : 'text-cnt-gold'}">
                     ${BUDGET_CURRENCY === 'hkd' ? (it.hkd === 0 ? 'FREE' : 'HK$' + it.hkd.toLocaleString()) : (it.jpy === 0 ? 'FREE' : '¥' + it.jpy.toLocaleString())}
                   </div>
                 </div>
               `).join('')}
 
-              <div class="pt-3 pb-1 flex items-center justify-between text-sm font-bold text-white">
+              <div class="pt-3.5 pb-1 flex items-center justify-between text-sm font-bold text-white">
                 <span>Total Ground Trip Investment</span>
-                <span class="font-mono text-nordic-cedar text-base">
+                <span class="font-mono text-cnt-gold text-base">
                   ${BUDGET_CURRENCY === 'hkd' ? 'HK$' + totalHKD.toLocaleString() : '¥' + totalJPY.toLocaleString()}
                 </span>
               </div>
             </div>
           </div>
 
-          <!-- Interactive Action Checklist -->
-          <div class="p-5 rounded-2xl bg-nordic-card border border-nordic-border space-y-3">
+          <!-- Action Checklist -->
+          <div class="p-6 rounded-2xl bg-cnt-card border border-cnt-border space-y-3 shadow-xl">
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-bold text-white">Interactive Action Checklist</h3>
               <span class="text-xs text-slate-400 font-mono">Saved to device</span>
@@ -721,12 +735,12 @@
               ${checklistTasks.map(t => {
                 const isChecked = CHECKLIST_STATE[t.id] || false;
                 return `
-                  <label class="flex items-start gap-3 p-2.5 rounded-xl bg-nordic-surface border border-nordic-border cursor-pointer hover:border-slate-600 transition-all">
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-cnt-surface border border-cnt-border cursor-pointer hover:border-slate-500 transition-all">
                     <input type="checkbox" 
-                           class="rounded border-slate-700 bg-nordic-card text-nordic-cedar focus:ring-0 mt-0.5 w-4 h-4"
+                           class="rounded border-slate-700 bg-cnt-card text-cnt-gold focus:ring-0 mt-0.5 w-4 h-4"
                            ${isChecked ? 'checked' : ''}
                            onchange="toggleChecklist('${t.id}', this.checked)">
-                    <span class="text-slate-300 leading-relaxed ${isChecked ? 'line-through text-slate-500' : ''}">${t.label}</span>
+                    <span class="text-slate-300 leading-relaxed font-light ${isChecked ? 'line-through text-slate-500' : ''}">${t.label}</span>
                   </label>
                 `;
               }).join('')}
@@ -748,7 +762,6 @@
       renderContent();
     }
 
-    // Share & Copy Event Listeners
     document.getElementById('btnShareRevisions').onclick = () => {
       const serialized = btoa(JSON.stringify(COLLAB_STATE));
       const url = window.location.origin + window.location.pathname + '#plan=' + encodeURIComponent(serialized);
@@ -768,7 +781,7 @@
           if (st && (st.status !== 'none' || (st.note && st.note.trim() !== ''))) {
             count++;
             text += `• [${d.n} ${it.time}] ${it.name}\n  Status: ${st.status.toUpperCase()}\n`;
-            if (st.note) text += `  Wife's Note: "${st.note}"\n`;
+            if (st.note) text += `  Nikki's Note: "${st.note}"\n`;
           }
         });
       });
@@ -781,29 +794,27 @@
       });
     };
 
-    // Filter Buttons
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.filter-pill').forEach(b => {
           b.classList.remove('active', 'bg-white', 'text-black');
-          b.classList.add('bg-nordic-surface', 'text-slate-300');
+          b.classList.add('bg-cnt-surface', 'text-slate-300');
         });
         btn.classList.add('active', 'bg-white', 'text-black');
-        btn.classList.remove('bg-nordic-surface', 'text-slate-300');
+        btn.classList.remove('bg-cnt-surface', 'text-slate-300');
         CURRENT_FILTER = btn.dataset.filter;
         renderContent();
       };
     });
 
-    // View Switcher Buttons
     document.querySelectorAll('.view-btn').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.view-btn').forEach(b => {
-          b.classList.remove('active', 'border-nordic-cedar', 'text-nordic-cedar');
-          b.classList.add('border-nordic-border', 'text-slate-400');
+          b.classList.remove('active', 'border-cnt-gold', 'text-cnt-gold');
+          b.classList.add('border-cnt-border', 'text-slate-400');
         });
-        btn.classList.add('active', 'border-nordic-cedar', 'text-nordic-cedar');
-        btn.classList.remove('border-nordic-border', 'text-slate-400');
+        btn.classList.add('active', 'border-cnt-gold', 'text-cnt-gold');
+        btn.classList.remove('border-cnt-border', 'text-slate-400');
         
         CURRENT_VIEW = btn.dataset.view;
         document.getElementById('daysCarouselSec').style.display = CURRENT_VIEW === 'timeline' ? 'block' : 'none';
